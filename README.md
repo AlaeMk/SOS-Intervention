@@ -49,4 +49,4 @@ Application mobile Android native (Java & XML) servant d'annuaire pour des inter
 - **Environnement** : Android Studio
 ```[cite: 11, 13]
 
-T7eb n'thabtou 3al rendu ki t'7ottou fi `README.md` 3la GitHub, walla t'7eb n'choufou 7aja okhra fil projet ?
+
