@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="15dp">
+
+    <TextView
+        android:id="@+id/tvRang"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="14sp" />
+
+    <ImageView
+        android:id="@+id/ivDetailIcone"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="10dp" />
+
+    <TextView
+        android:id="@+id/tvDetailNom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textSize="20sp"
+        android:layout_marginTop="10dp" />
+
+    <TextView
+        android:id="@+id/tvDetailInfos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="15sp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="20dp" />
+
+    <Button
+        android:id="@+id/btnAppeler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Appeler" />
+
+    <Button
+        android:id="@+id/btnLocaliser"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Localiser"
+        android:layout_marginTop="8dp" />
+
+    <Button
+        android:id="@+id/btnDevis"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Demander un devis"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>
