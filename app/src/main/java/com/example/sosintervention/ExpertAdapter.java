@@ -12,7 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.List;
-// class ExpertAdapter hya elli t3abbi kol ligne mta3 ListView b les donnees mta3 l expert
+// class ExpertAdapter hya elli t3abbi kol ligne mta3 ListView b les donnees mta3 l expert.
 public class ExpertAdapter extends ArrayAdapter<Expert> {
 
     private Context context;
