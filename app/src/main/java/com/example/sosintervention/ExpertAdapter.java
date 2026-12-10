@@ -12,8 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.List;
-
-// adapter perso herite men ArrayAdapter<Expert>
+// class ExpertAdapter hya elli t3abbi kol ligne mta3 ListView b les donnees mta3 l expert
 public class ExpertAdapter extends ArrayAdapter<Expert> {
 
     private Context context;
@@ -28,7 +27,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
 
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
-        // n'inflatew item_expert ken ki convertView ykoun null
+        // on Instancie item_expert mel XML ken ki convertView ykoun null
         if (convertView == null) {
             convertView = LayoutInflater.from(context).inflate(R.layout.item_expert, parent, false);
         }
@@ -44,7 +43,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
         // njbdou l'expert fil position hedhi
         Expert expert = listeExperts.get(position);
 
-        // n3abiw les donnees mta3 l'ligne
+        // n3abiw les donnees mta3 l ligne
         ivIcone.setImageResource(expert.getIconeResId());
         tvNom.setText(expert.getNom());
         tvSpecialite.setText(expert.getSpecialite());
