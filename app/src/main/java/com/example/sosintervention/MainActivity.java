@@ -13,11 +13,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 import java.util.List;
 /*
- * class MainActivity hya l ecran loul mta3 l'application:
- * - tchargi liste mta3 12 experts fel memoire
- * - taffichihom fi ListView via ExpertAdapter
- * - tfiltri bel CheckBox (disponibles barka) 3la nafs l adapter blech ma t3awed tinstanciih
- * - ki tenzel 3la ligne, tab3ath ma3loumet l expert b Intent explicite lel DetailActivity
+- class MainActivity hya l ecran loul mta3 l'application:
+- - tchargi liste mta3 12 experts fel memoire
+- - taffichihom fi ListView via ExpertAdapter
+- - tfiltri bel CheckBox (disponibles barka) 3la nafs l adapter blech ma t3awed tinstanciih
+- - ki tenzel 3la ligne, tab3ath les donnees mta3 l expert b Intent explicite lel DetailActivity
  */
 // activite 1: l'annuaire
 public class MainActivity extends AppCompatActivity {
@@ -76,7 +76,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // mise a jour mta3 nafs l'adapter
+    // mise a jour mta3  ladapter
     private void filtrerListe(boolean uniquementDisponibles) {
         List<Expert> temp = new ArrayList<>();
         for (Expert e : tousExperts) {
@@ -92,20 +92,19 @@ public class MainActivity extends AppCompatActivity {
     // creation mta3 12 experts varies
     private List<Expert> chargerExperts() {
         List<Expert> liste = new ArrayList<>();
-        int icone = android.R.drawable.ic_menu_help;
 
-        liste.add(new Expert("Ali Mansour", "Plombier", 45.0, "20111222", "ali@mail.tn", 36.8065, 10.1815, true, icone));
-        liste.add(new Expert("Sami Tounsi", "Serrurier", 65.0, "21333444", "sami@mail.tn", 36.8188, 10.1659, false, icone));
-        liste.add(new Expert("Nadia Mejri", "Reparateur machine a cafe", 40.0, "22555666", "nadia@mail.tn", 36.8340, 10.1450, true, icone));
-        liste.add(new Expert("Mehdi Gharbi", "Reparateur Telecom", 55.0, "23777888", "mehdi@mail.tn", 36.7992, 10.1706, true, icone));
-        liste.add(new Expert("Youssef Kacem", "Electricien", 70.0, "24999000", "youssef@mail.tn", 36.8510, 10.1950, false, icone));
-        liste.add(new Expert("Ines Trabelsi", "Plombier", 50.0, "25123456", "ines@mail.tn", 36.8665, 10.1647, true, icone));
-        liste.add(new Expert("Hichem Riahi", "Serrurier", 35.0, "26654321", "hichem@mail.tn", 36.7820, 10.2150, false, icone));
-        liste.add(new Expert("Amira Jaziri", "Reparateur Telecom", 48.0, "27987654", "amira@mail.tn", 36.8420, 10.2710, true, icone));
-        liste.add(new Expert("Rami Khelifi", "Electricien", 80.0, "28112233", "rami@mail.tn", 36.8005, 10.1860, false, icone));
-        liste.add(new Expert("Salma Ben Salah", "Reparateur machine a cafe", 42.0, "29445566", "salma@mail.tn", 36.8210, 10.1800, true, icone));
-        liste.add(new Expert("Bilel Sassi", "Plombier", 60.0, "50778899", "bilel@mail.tn", 36.7900, 10.1500, false, icone));
-        liste.add(new Expert("Leila Dridi", "Serrurier", 52.0, "51223344", "leila@mail.tn", 36.8550, 10.2100, true, icone));
+        liste.add(new Expert("Ali Mansour", "Plombier", 45.0, "20111222", "ali@mail.tn", 36.8065, 10.1815, true, R.drawable.avatar_ali));
+        liste.add(new Expert("Sami Tounsi", "Serrurier", 65.0, "21333444", "sami@mail.tn", 36.8188, 10.1659, false, R.drawable.avatar_sami));
+        liste.add(new Expert("Nadia Mejri", "Reparateur machine a cafe", 40.0, "22555666", "nadia@mail.tn", 36.8340, 10.1450, true, R.drawable.avatar_nadia));
+        liste.add(new Expert("Mehdi Gharbi", "Reparateur Telecom", 55.0, "23777888", "mehdi@mail.tn", 36.7992, 10.1706, true, R.drawable.avatar_mehdi));
+        liste.add(new Expert("Youssef Kacem", "Electricien", 70.0, "24999000", "youssef@mail.tn", 36.8510, 10.1950, false, R.drawable.avatar_youssef));
+        liste.add(new Expert("Ines Trabelsi", "Plombier", 50.0, "25123456", "ines@mail.tn", 36.8665, 10.1647, true, R.drawable.avatar_ines));
+        liste.add(new Expert("Hichem Riahi", "Serrurier", 35.0, "26654321", "hichem@mail.tn", 36.7820, 10.2150, false, R.drawable.avatar_hichem));
+        liste.add(new Expert("Amira Jaziri", "Reparateur Telecom", 48.0, "27987654", "amira@mail.tn", 36.8420, 10.2710, true, R.drawable.avatar_amira));
+        liste.add(new Expert("Rami Khelifi", "Electricien", 80.0, "28112233", "rami@mail.tn", 36.8005, 10.1860, false, R.drawable.avatar_rami));
+        liste.add(new Expert("Salma Ben Salah", "Reparateur machine a cafe", 42.0, "29445566", "salma@mail.tn", 36.8210, 10.1800, true, R.drawable.avatar_salma));
+        liste.add(new Expert("Bilel Sassi", "Plombier", 60.0, "50778899", "bilel@mail.tn", 36.7900, 10.1500, false, R.drawable.avatar_bilel));
+        liste.add(new Expert("Leila Dridi", "Serrurier", 52.0, "51223344", "leila@mail.tn", 36.8550, 10.2100, true, R.drawable.avatar_leila));
 
         return liste;
     }
