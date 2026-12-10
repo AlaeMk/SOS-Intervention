@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ligneExpert"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <!-- icone mta3 spacialite -->
+    <ImageView
+        android:id="@+id/ivIcone"
+        android:layout_width="45dp"
+        android:layout_height="45dp" />
+
+    <!-- esm lexpert w spacialite mte3ou -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvNom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tvSpecialite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- tarif horaire -->
+    <TextView
+        android:id="@+id/tvTarif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:textSize="14sp" />
+
+    <!-- pastille verte / rouge -->
+    <View
+        android:id="@+id/vDispo"
+        android:layout_width="15dp"
+        android:layout_height="15dp" />
+
+</LinearLayout>
