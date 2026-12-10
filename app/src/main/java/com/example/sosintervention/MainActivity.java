@@ -1,0 +1,112 @@
+package com.example.sosintervention;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.ListView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+import java.util.List;
+/*
+ * class MainActivity hya l ecran loul mta3 l'application:
+ * - tchargi liste mta3 12 experts fel memoire
+ * - taffichihom fi ListView via ExpertAdapter
+ * - tfiltri bel CheckBox (disponibles barka) 3la nafs l adapter blech ma t3awed tinstanciih
+ * - ki tenzel 3la ligne, tab3ath ma3loumet l expert b Intent explicite lel DetailActivity
+ */
+// activite 1: l'annuaire
+public class MainActivity extends AppCompatActivity {
+
+    private List<Expert> tousExperts;
+    private List<Expert> expertsAffiches;
+    private ExpertAdapter adapter;
+    private CheckBox cbDisponibles;
+    private ListView lvExperts;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        cbDisponibles = findViewById(R.id.cbDisponibles);
+        lvExperts = findViewById(R.id.lvExperts);
+
+        // nchargiw 12 experts fel memoire
+        tousExperts = chargerExperts();
+        expertsAffiches = new ArrayList<>(tousExperts);
+
+        // na3mlou creation mta3 l adapter mara barka
+        adapter = new ExpertAdapter(this, expertsAffiches);
+        lvExperts.setAdapter(adapter);
+
+        // filtre dynamique 3la nafs l adapter blech reinstanciation
+        cbDisponibles.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                filtrerListe(isChecked);
+            }
+        });
+
+        // clic 3la ligne -> DetailActivity b intent explicite
+        lvExperts.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Expert e = expertsAffiches.get(position);
+
+                Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+                intent.putExtra("AB_NOM", e.getNom());
+                intent.putExtra("AB_SPECIALITE", e.getSpecialite());
+                intent.putExtra("AB_TARIF", e.getTarifHoraire());
+                intent.putExtra("AB_TELEPHONE", e.getTelephone());
+                intent.putExtra("AB_EMAIL", e.getEmail());
+                intent.putExtra("AB_LATITUDE", e.getLatitude());
+                intent.putExtra("AB_LONGITUDE", e.getLongitude());
+                intent.putExtra("AB_DISPONIBLE", e.isEstDisponible());
+                intent.putExtra("AB_ICONE", e.getIconeResId());
+                intent.putExtra("AB_POSITION", position);
+                intent.putExtra("AB_TOTAL", expertsAffiches.size());
+
+                startActivity(intent);
+            }
+        });
+    }
+
+    // mise a jour mta3 nafs l'adapter
+    private void filtrerListe(boolean uniquementDisponibles) {
+        List<Expert> temp = new ArrayList<>();
+        for (Expert e : tousExperts) {
+            if (!uniquementDisponibles || e.isEstDisponible()) {
+                temp.add(e);
+            }
+        }
+        adapter.clear();
+        adapter.addAll(temp);
+        adapter.notifyDataSetChanged();
+    }
+
+    // creation mta3 12 experts varies
+    private List<Expert> chargerExperts() {
+        List<Expert> liste = new ArrayList<>();
+        int icone = android.R.drawable.ic_menu_help;
+
+        liste.add(new Expert("Ali Mansour", "Plombier", 45.0, "20111222", "ali@mail.tn", 36.8065, 10.1815, true, icone));
+        liste.add(new Expert("Sami Tounsi", "Serrurier", 65.0, "21333444", "sami@mail.tn", 36.8188, 10.1659, false, icone));
+        liste.add(new Expert("Nadia Mejri", "Reparateur machine a cafe", 40.0, "22555666", "nadia@mail.tn", 36.8340, 10.1450, true, icone));
+        liste.add(new Expert("Mehdi Gharbi", "Reparateur Telecom", 55.0, "23777888", "mehdi@mail.tn", 36.7992, 10.1706, true, icone));
+        liste.add(new Expert("Youssef Kacem", "Electricien", 70.0, "24999000", "youssef@mail.tn", 36.8510, 10.1950, false, icone));
+        liste.add(new Expert("Ines Trabelsi", "Plombier", 50.0, "25123456", "ines@mail.tn", 36.8665, 10.1647, true, icone));
+        liste.add(new Expert("Hichem Riahi", "Serrurier", 35.0, "26654321", "hichem@mail.tn", 36.7820, 10.2150, false, icone));
+        liste.add(new Expert("Amira Jaziri", "Reparateur Telecom", 48.0, "27987654", "amira@mail.tn", 36.8420, 10.2710, true, icone));
+        liste.add(new Expert("Rami Khelifi", "Electricien", 80.0, "28112233", "rami@mail.tn", 36.8005, 10.1860, false, icone));
+        liste.add(new Expert("Salma Ben Salah", "Reparateur machine a cafe", 42.0, "29445566", "salma@mail.tn", 36.8210, 10.1800, true, icone));
+        liste.add(new Expert("Bilel Sassi", "Plombier", 60.0, "50778899", "bilel@mail.tn", 36.7900, 10.1500, false, icone));
+        liste.add(new Expert("Leila Dridi", "Serrurier", 52.0, "51223344", "leila@mail.tn", 36.8550, 10.2100, true, icone));
+
+        return liste;
+    }
+}
