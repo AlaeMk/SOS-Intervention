@@ -17,7 +17,7 @@ import java.util.List;
 - - tchargi liste mta3 12 experts fel memoire
 - - taffichihom fi ListView via ExpertAdapter
 - - tfiltri bel CheckBox (disponibles barka) 3la nafs l adapter blech ma t3awed tinstanciih
-- - ki tenzel 3la ligne, tab3ath les donnees mta3 l expert b Intent explicite lel DetailActivity
+- - ki tenzel 3la ligne, tab3ath ma3loumet l expert b Intent explicite lel DetailActivity
  */
 // activite 1: l'annuaire
 public class MainActivity extends AppCompatActivity {
@@ -28,6 +28,9 @@ public class MainActivity extends AppCompatActivity {
     private CheckBox cbDisponibles;
     private ListView lvExperts;
 
+    private String specialiteFiltre;
+    private double budgetMaxFiltre;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,19 +39,29 @@ public class MainActivity extends AppCompatActivity {
         cbDisponibles = findViewById(R.id.cbDisponibles);
         lvExperts = findViewById(R.id.lvExperts);
 
+        specialiteFiltre = getIntent().getStringExtra("EXTRA_SPECIALITE");
+        if (specialiteFiltre == null) {
+            specialiteFiltre = "Tous les services";
+        }
+        budgetMaxFiltre = getIntent().getDoubleExtra("EXTRA_BUDGET_MAX", -1.0);
+        boolean dispoInitial = getIntent().getBooleanExtra("EXTRA_DISPO_ONLY", false);
+
         // nchargiw 12 experts fel memoire
         tousExperts = chargerExperts();
-        expertsAffiches = new ArrayList<>(tousExperts);
+        expertsAffiches = new ArrayList<>();
 
         // na3mlou creation mta3 l adapter mara barka
         adapter = new ExpertAdapter(this, expertsAffiches);
         lvExperts.setAdapter(adapter);
 
+        cbDisponibles.setChecked(dispoInitial);
+        appliquerFiltres(dispoInitial);
+
         // filtre dynamique 3la nafs l adapter blech reinstanciation
         cbDisponibles.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                filtrerListe(isChecked);
+                appliquerFiltres(isChecked);
             }
         });
 
@@ -76,11 +89,16 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // mise a jour mta3  ladapter
-    private void filtrerListe(boolean uniquementDisponibles) {
+    // mise a jour mta3 nafs l'adapter
+    private void appliquerFiltres(boolean uniquementDisponibles) {
         List<Expert> temp = new ArrayList<>();
         for (Expert e : tousExperts) {
-            if (!uniquementDisponibles || e.isEstDisponible()) {
+            boolean okSpecialite = "Tous les services".equals(specialiteFiltre)
+                    || e.getSpecialite().equalsIgnoreCase(specialiteFiltre);
+            boolean okBudget = (budgetMaxFiltre < 0) || (e.getTarifHoraire() <= budgetMaxFiltre);
+            boolean okDispo = !uniquementDisponibles || e.isEstDisponible();
+
+            if (okSpecialite && okBudget && okDispo) {
                 temp.add(e);
             }
         }

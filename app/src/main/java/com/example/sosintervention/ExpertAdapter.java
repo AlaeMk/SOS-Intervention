@@ -54,16 +54,17 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
         tvTarif.setTextColor(Color.BLACK);
         tvTarif.setPaintFlags(tvTarif.getPaintFlags() & (~Paint.STRIKE_THRU_TEXT_FLAG));
 
-        // pastille verte ken disponible, rouge ken indisponible
+        // fond w pastille: vert fete7 ken disponible, rouge fete7 ken indisponible
         if (expert.isEstDisponible()) {
+            ligneExpert.setBackgroundColor(Color.parseColor("#E8F8EE"));
             vDispo.setBackgroundColor(Color.GREEN);
         } else {
+            ligneExpert.setBackgroundColor(Color.parseColor("#FDECEC"));
             vDispo.setBackgroundColor(Color.RED);
         }
 
         // regle conditionnelle: indisponible ET tarif > 50 DT
         if (!expert.isEstDisponible() && expert.getTarifHoraire() > 50) {
-            ligneExpert.setBackgroundColor(Color.LTGRAY);
             tvTarif.setTextColor(Color.RED);
             tvTarif.setPaintFlags(tvTarif.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         }
